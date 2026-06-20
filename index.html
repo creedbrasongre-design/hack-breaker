@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Grid Duel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">safe fictional cyber strategy game</p>
+        <h1>Cyber Grid Duel</h1>
+        <p class="subtitle">
+          Red Team tries to infiltrate the Web Core. Blue Team builds defenses, traces intruders,
+          and protects the network.
+        </p>
+      </div>
+      <button id="newGameBtn" class="primary">New Game</button>
+    </header>
+
+    <section class="status-bar" aria-live="polite">
+      <div>
+        <span class="label">Turn</span>
+        <strong id="turnLabel">Red Team</strong>
+      </div>
+      <div>
+        <span class="label">Round</span>
+        <strong id="roundLabel">1 / 10</strong>
+      </div>
+      <div>
+        <span class="label">Actions left</span>
+        <strong id="actionsLabel">2</strong>
+      </div>
+      <div>
+        <span class="label">Data keys</span>
+        <strong id="keysLabel">0 / 2</strong>
+      </div>
+      <div>
+        <span class="label">Alert</span>
+        <strong id="alertLabel">0</strong>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel">
+        <h2 id="phaseTitle">Red Team Phase</h2>
+        <p id="phaseHelp">
+          Select a red agent, then move, scan, or breach. The Web Core requires 2 data keys.
+        </p>
+
+        <div id="redControls" class="controls">
+          <h3>Red Team Actions</h3>
+          <button data-action="move" class="action active">Move</button>
+          <button data-action="scan" class="action">Scan nearby</button>
+          <button data-action="breach" class="action">Breach / steal key</button>
+          <p class="tiny">Goal: steal 2 data keys, then breach the Web Core.</p>
+        </div>
+
+        <div id="blueControls" class="controls hidden">
+          <h3>Blue Team Actions</h3>
+          <button data-action="firewall" class="action active">Place firewall</button>
+          <button data-action="trace" class="action">Trace cell</button>
+          <button data-action="honeypot" class="action">Place honeypot</button>
+          <button data-action="patch" class="action">Patch cell</button>
+          <p class="tiny">Goal: capture both red agents or protect the Web Core for 10 rounds.</p>
+        </div>
+
+        <button id="endTurnBtn" class="secondary">End Turn</button>
+
+        <div class="legend">
+          <h3>Legend</h3>
+          <div><span class="chip entry"></span> Entry</div>
+          <div><span class="chip data"></span> Data server</div>
+          <div><span class="chip core"></span> Web Core</div>
+          <div><span class="chip firewall"></span> Firewall</div>
+          <div><span class="chip honeypot"></span> Honeypot</div>
+          <div><span class="chip red"></span> Red agent</div>
+          <div><span class="chip detected"></span> Detected red agent</div>
+        </div>
+      </aside>
+
+      <section class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Cyber network grid"></div>
+      </section>
+
+      <aside class="panel log-panel">
+        <h2>Mission Log</h2>
+        <ol id="log" class="log"></ol>
+      </aside>
+    </section>
+
+    <section id="winnerModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2 id="winnerTitle">Winner</h2>
+        <p id="winnerText"></p>
+        <button id="playAgainBtn" class="primary">Play Again</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
